@@ -30,8 +30,7 @@ jobs:
             fi
           done
           sed -i '0,/^package .*/s//&\nimport kotlinx.coroutines.channels.awaitClose/' "$PROJECT_DIR/app/src/main/java/com/gothamhome/app/data/Location.kt"
-          sed -i '89s/duration = it.duration;//' "$PROJECT_DIR/app/src/main/java/com/gothamhome/app/SpiderMusicService.kt"
-          nl -ba "$PROJECT_DIR/app/src/main/java/com/gothamhome/app/SpiderMusicService.kt" | sed -n '25,65p;85,95p'
+          sed -i -E 's/[a-zA-Z0-9_.]*duration\s*=\s*it\.duration\s*;?//g' "$PROJECT_DIR/app/src/main/java/com/gothamhome/app/SpiderMusicService.kt"
 
       - name: Настроить Java 21
         uses: actions/setup-java@v4
